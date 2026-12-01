@@ -38,11 +38,41 @@
     "typescript": "^7.0.2",
     "vite-plugin-pwa": "^2.0.0"
   },
-  "build": {
-    "appId": "com.aethergrid.game",
-    "productName": "Aether Grid",
-    "directories": { "output": "release" },
-    "files": ["dist/**", "electron/**"],
-    "win": { "target": "nsis", "icon": "public/pwa-512x512.png" }
+  
+"build": {
+  "appId": "com.aethergrid.game",
+  "productName": "Aether Grid",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**",
+    "electron/**"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "public/pwa-512x512.png"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "allowElevation": true,
+    "perMachine": false,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Aether Grid",
+    "uninstallDisplayName": "Aether Grid",
+    "deleteAppDataOnUninstall": false,
+    "runAfterFinish": true,
+    "installerLanguages": ["en_US"],
+    "language": "1033",
+    "displayLanguageSelector": false
   }
+}
+
 }
