@@ -1,21 +1,43 @@
-name: Build Windows EXE
+
+name: Build Aether Grid Windows Installer
+
 on:
   workflow_dispatch:
   push:
-    tags: ['v*']
+    tags:
+      - 'v*'
 
 jobs:
   build:
     runs-on: windows-latest
+
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - name: Checkout source
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: npm install --legacy-peer-deps
-      - run: npm install --save-dev --legacy-peer-deps electron electron-builder
-      - run: npm run electron:build
-      - uses: actions/upload-artifact@v4
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build Windows installer
+        run: npm run electron:build
+
+      - name: Verify installer exists
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem "release/*.exe"
+          if (-not $installer) {
+            throw "Windows installer was not generated!"
+          }
+          Get-FileHash $installer.FullName -Algorithm SHA256
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
         with:
-          name: AetherGrid-Windows
+          name: AetherGrid-Windows-Installer
           path: release/*.exe
+          if-no-files-found: error
