@@ -72,6 +72,7 @@
     "installerLanguages": ["en_US"],
     "language": "1033",
     "displayLanguageSelector": false
+    "include": "electron/installer.nsh"
   }
 }
 
