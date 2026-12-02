@@ -457,7 +457,7 @@ const handleResetProgress = () => {
   // 6. UI state
   setActiveDialogue(null);
   setShopModalOpen(false);
-  setShopModalData(null);
+  setShopModalData({ title: '', items: [] });
   setBoxModalOpen(false);
   setSpeedModalOpen(false);
   setTravelModalOpen(false);
