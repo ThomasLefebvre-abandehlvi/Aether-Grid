@@ -1,7 +1,8 @@
+
 {
-  "name": "react-example",
+  "name": "aether-grid",
   "private": true,
-  "version": "0.0.0",
+  "version": "3.3.0",
   "type": "module",
   "main": "electron/main.cjs",
   "author": "Aether Grid",
@@ -36,44 +37,44 @@
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",
-    "vite-plugin-pwa": "^2.0.0"
+    "vite-plugin-pwa": "^2.0.0",
+    "electron": "^latest",
+    "electron-builder": "^latest"
   },
-  
-"build": {
-  "appId": "com.aethergrid.game",
-  "productName": "Aether Grid",
-  "directories": {
-    "output": "release"
-  },
-  "files": [
-    "dist/**",
-    "electron/**"
-  ],
-  "win": {
-    "target": [
-      {
-        "target": "nsis",
-        "arch": ["x64"]
-      }
+  "build": {
+    "appId": "com.aethergrid.game",
+    "productName": "Aether Grid",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "electron/**"
     ],
-    "icon": "public/pwa-512x512.png"
-  },
-  "nsis": {
-    "oneClick": false,
-    "allowToChangeInstallationDirectory": true,
-    "allowElevation": true,
-    "perMachine": false,
-    "createDesktopShortcut": true,
-    "createStartMenuShortcut": true,
-    "shortcutName": "Aether Grid",
-    "uninstallDisplayName": "Aether Grid",
-    "deleteAppDataOnUninstall": false,
-    "runAfterFinish": true,
-    "installerLanguages": ["en_US"],
-    "language": "1033",
-    "displayLanguageSelector": false
-    "include": "electron/installer.nsh"
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "public/pwa-512x512.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Aether Grid",
+      "uninstallDisplayName": "Aether Grid",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "installerLanguages": ["en_US"],
+      "language": "1033",
+      "displayLanguageSelector": false,
+      "include": "electron/installer.nsh"
+    }
   }
-}
-
 }
