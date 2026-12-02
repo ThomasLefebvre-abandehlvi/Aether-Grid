@@ -38,8 +38,6 @@
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",
     "vite-plugin-pwa": "^2.0.0",
-    "electron": "^latest",
-    "electron-builder": "^latest"
   },
   "build": {
     "appId": "com.aethergrid.game",
