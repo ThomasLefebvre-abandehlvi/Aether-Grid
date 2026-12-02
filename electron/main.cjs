@@ -1,40 +1,61 @@
-const { app, BrowserWindow, Menu, protocol, net } = require('electron');
+
+const { app, BrowserWindow, Menu } = require('electron');
 const path = require('path');
-const { pathToFileURL } = require('url');
 
-const DIST = path.join(__dirname, '../dist');
-
-protocol.registerSchemesAsPrivileged([
-  {
-    scheme: 'app',
-    privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true },
-  },
-]);
+const GAME_URL = 'https://aether-grid-eta.vercel.app/';
 
 function createWindow() {
   const win = new BrowserWindow({
     width: 1100,
     height: 650,
+    minWidth: 800,
+    minHeight: 500,
     backgroundColor: '#030308',
     autoHideMenuBar: true,
-    icon: path.join(DIST, 'pwa-512x512.png'),
-    webPreferences: { autoplayPolicy: 'no-user-gesture-required' },
+    icon: path.join(__dirname, '../dist/pwa-512x512.png'),
+
+    webPreferences: {
+      // Keep website data, service workers and caches between launches.
+      partition: 'persist:aether-grid',
+
+      // Keep the remote website isolated from Electron's Node.js APIs.
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+
+      autoplayPolicy: 'no-user-gesture-required'
+    }
   });
+
   Menu.setApplicationMenu(null);
-  win.loadURL('app://game/index.html');
+
+  // Load the live website.
+  win.loadURL(GAME_URL);
+
+  // Log loading failures without replacing the service-worker fallback.
+  win.webContents.on(
+    'did-fail-load',
+    (event, errorCode, errorDescription, validatedURL, isMainFrame) => {
+      if (isMainFrame && errorCode !== -3) {
+        console.warn('Aether Grid loading issue:', errorDescription);
+        console.warn('URL:', validatedURL);
+      }
+    }
+  );
 }
 
 app.whenReady().then(() => {
-  protocol.handle('app', (request) => {
-    let rel = decodeURIComponent(new URL(request.url).pathname);
-    if (rel === '/' || rel === '') rel = '/index.html';
-    const filePath = path.normalize(path.join(DIST, rel));
-    if (!filePath.startsWith(DIST)) {
-      return new Response('Forbidden', { status: 403 });
-    }
-    return net.fetch(pathToFileURL(filePath).toString(), { headers: request.headers });
-  });
   createWindow();
+
+  app.on('activate', () => {
+    if (BrowserWindow.getAllWindows().length === 0) {
+      createWindow();
+    }
+  });
 });
 
-app.on('window-all-closed', () => app.quit());
+app.on('window-all-closed', () => {
+  if (process.platform !== 'darwin') {
+    app.quit();
+  }
+});
