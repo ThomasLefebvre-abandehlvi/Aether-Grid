@@ -29,8 +29,14 @@ export default defineConfig(() => {
 ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,mp3,woff,woff2}'],
+          globPatterns: [
+            '**/*.{js,css,html,ico,png,svg,jpg,jpeg,webp,avif,gif,mp3,wav,ogg,mp4,webm,json,wasm,woff,woff2,ttf,otf,glb,gltf}'
+          ],
           maximumFileSizeToCacheInBytes: 35 * 1024 * 1024,
+          navigateFallback: '/index.html',
+          cleanupOutdatedCaches: true,
+          clientsClaim: true,
+          skipWaiting: true,
         },
         devOptions: {
           enabled: true,
